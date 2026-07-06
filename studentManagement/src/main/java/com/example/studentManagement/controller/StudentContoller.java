@@ -1,5 +1,6 @@
 package com.example.studentManagement.controller;
 
+import com.example.studentManagement.Dto.StudentDTO;
 import com.example.studentManagement.entity.StudentEntity;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
@@ -14,18 +15,18 @@ public class StudentContoller {
     StudentService service;
 
     @GetMapping("/all")
-    public List<StudentEntity> findAll(){
+    public List<StudentDTO> findAll(){
         return service.findAll();
     }
 
     @GetMapping("/{id}")
-    public StudentEntity save(@PathVariable Integer id){
+    public StudentDTO save(@PathVariable Integer id){
         return service.findById(id);
     }
 
     @PostMapping("/save")
-    public StudentEntity save(@RequestBody StudentEntity studentEntity){
-        return service.save(studentEntity);
+    public StudentDTO save(@RequestBody StudentDTO dto){
+        return service.save(dto);
     }
 
     @DeleteMapping("/delete/{id}")
@@ -34,7 +35,7 @@ public class StudentContoller {
     }
 
     @PutMapping("/update")
-    public StudentEntity update(@RequestBody StudentEntity studentEntity){
-        return service.update(studentEntity);
+    public StudentDTO update(@RequestBody StudentDTO dto){
+        return service.update(dto);
     }
 }
